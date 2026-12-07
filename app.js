@@ -1,4 +1,4 @@
-/* Marini × Guido — Academia de Programación
+/* MG × Academy (Marini × Guido) — Academia de Programación
  *
  * DIRECCIÓN DEL FORMULARIO
  * Pegá acá, entre las comillas, la dirección que te da Google Apps Script al publicarlo
@@ -6,7 +6,7 @@
  * valida y muestra el mensaje de éxito, pero no manda nada (lo avisa en la consola).
  * Los pasos están en LEEME.md.
  */
-const DIRECCION_FORMULARIO = "";
+const DIRECCION_FORMULARIO = "https://script.google.com/macros/s/AKfycbz5n6uwGFNuDk46xTr3Rv2RxvHm9gKh8HgaRz089XgkbzeNXr-mjmstRQ-VKCHo_ftaKw/exec";
 
 (function () {
   "use strict";
@@ -154,20 +154,94 @@ const DIRECCION_FORMULARIO = "";
   /* ================= La máquina: pedido → código → página ================= */
   const maquina = document.querySelector(".maquina");
   if (maquina) {
+    /* LOS EJEMPLOS DE LA MÁQUINA (negocios inventados, para mostrar).
+     * Cada uno es una página completa de un rubro: colores, letra, textos, fotos, productos y opiniones.
+     * Las fotos están en imagenes/ejemplos/ (de Unsplash, con licencia libre: ver CREDITOS.md).
+     * Las opiniones son de clientes inventados de estos negocios inventados (es una demostración).
+     * Para mostrar una CAPTURA REAL en lugar de la página armada: guardá la imagen en imagenes/ejemplos/
+     * y escribí su nombre en "captura", por ejemplo captura: "imagenes/ejemplos/mi-pagina.jpg".
+     * Si la captura es más alta que el marco, se desplaza sola igual. Con "captura" vacía se arma la página. */
+    const F = "imagenes/ejemplos/";
     const ejemplos = [
       {
         pedido: "Haceme una página para mi pastelería de barrio, con colores pastel y un botón para pedir por WhatsApp.",
-        nombre: "Dulce Barrio", titulo: "Tortas caseras para tu cumple", boton: "Pedí por WhatsApp", acento: "#ff8fb1", fondo: "#fff7f2",
+        nombre: "Dulce Barrio", rubro: "Pastelería de barrio", titulo: "Tortas caseras para tu cumple",
+        bajada: "Hechas a pedido, con ingredientes de verdad.", boton: "Pedí por WhatsApp", boton2: "Ver tortas",
+        menu: ["Tortas", "Pedidos", "Contacto"],
+        colores: { fondo: "#fff6f1", tinta: "#3a1f2b", acento: "#ff8fb1", acento2: "#ffd3a5" },
+        letra: 'Georgia, "Times New Roman", serif',
+        portada: F + "dulce-barrio-portada.webp",
+        ventajas: ["Hechas a pedido", "Envíos en el barrio", "Sin conservantes"],
+        seccion: "Lo más pedido",
+        productos: [["Torta de frutillas", "$18.500", F + "dulce-barrio-torta.webp"], ["Alfajores x6", "$6.200", F + "dulce-barrio-alfajores.webp"], ["Cheesecake", "$14.900", F + "dulce-barrio-cheesecake.webp"]],
+        opiniones: [["La torta de frutillas fue la estrella del cumple. ¡Volvemos seguro!", "Caro M."], ["Los alfajores son un vicio. Siempre frescos.", "Julián R."]],
+        cierre: "¿Se viene un cumple? Encargá tu torta.", horario: "Martes a domingo · 9 a 20 h",
+        captura: "",
       },
       {
         pedido: "Quiero una página para mi taller de bicis que muestre los servicios y cómo llegar.",
-        nombre: "Rueda Libre", titulo: "Tu bici arreglada en el día", boton: "Escribinos", acento: "#3ccf8e", fondo: "#f3fbf6",
+        nombre: "Rueda Libre", rubro: "Taller de bicis", titulo: "Tu bici arreglada en el día",
+        bajada: "Service, cubiertas y frenos. Pasá o escribinos.", boton: "Escribinos", boton2: "Cómo llegar",
+        menu: ["Servicios", "Precios", "Dónde estamos"],
+        colores: { fondo: "#f1faf4", tinta: "#0f2f22", acento: "#22b573", acento2: "#ffd04a" },
+        letra: '"Trebuchet MS", "Segoe UI", sans-serif',
+        portada: F + "rueda-libre-portada.webp",
+        ventajas: ["Arreglos en el día", "Presupuesto sin cargo", "Garantía en cada arreglo"],
+        seccion: "Servicios",
+        productos: [["Service completo", "$25.000", F + "rueda-libre-service.webp"], ["Cambio de cubierta", "$9.000", F + "rueda-libre-cubierta.webp"], ["Ajuste de frenos", "$7.500", F + "rueda-libre-frenos.webp"]],
+        opiniones: [["Me dejaron la bici como nueva, y en el mismo día.", "Martín G."], ["Atención de diez: te explican todo lo que le hacen.", "Sofi L."]],
+        cierre: "¿Tu bici hace ruiditos? Traela.", horario: "Lunes a sábado · 9 a 19 h",
+        captura: "",
       },
       {
         pedido: "Armame un portfolio para mostrar mis fotos de eventos y que me pidan presupuesto.",
-        nombre: "Luz de Sur", titulo: "Fotos de eventos y retratos", boton: "Pedí tu presupuesto", acento: "#7aa7ff", fondo: "#f4f7ff",
+        nombre: "Luz de Sur", rubro: "Fotografía", titulo: "Fotos de eventos y retratos",
+        bajada: "Casamientos, cumpleaños y sesiones al aire libre.", boton: "Pedí tu presupuesto", boton2: "Ver portfolio",
+        menu: ["Portfolio", "Sesiones", "Contacto"],
+        colores: { fondo: "#14161d", tinta: "#f4efe7", acento: "#f2b880", acento2: "#6170d8" },
+        letra: 'Georgia, "Times New Roman", serif',
+        portada: F + "luz-de-sur-portada.webp",
+        ventajas: ["Fotos editadas en 7 días", "Galería online", "Sesiones al aire libre"],
+        seccion: "Sesiones",
+        productos: [["Sesión de retratos", "$60.000", F + "luz-de-sur-retratos.webp"], ["Cumpleaños", "$150.000", F + "luz-de-sur-cumpleanos.webp"], ["Casamientos", "Consultá", F + "luz-de-sur-casamientos.webp"]],
+        opiniones: [["Las fotos del casamiento nos hicieron emocionar de nuevo.", "Lu y Nico"], ["Súper cálida: los chicos ni se dieron cuenta de la cámara.", "Vero P."]],
+        cierre: "Contame tu evento y armamos la propuesta.", horario: "Sesiones con turno",
+        captura: "",
+      },
+      {
+        pedido: "Necesito una página para vender las plantas de mi vivero, con fotos, precios y envío a domicilio.",
+        nombre: "Raíz Verde", rubro: "Vivero", titulo: "Plantas que alegran tu casa",
+        bajada: "Elegí tu planta y te la llevamos con maceta.", boton: "Comprá por WhatsApp", boton2: "Ver plantas",
+        menu: ["Plantas", "Macetas", "Envíos"],
+        colores: { fondo: "#f6f3ea", tinta: "#1f3326", acento: "#3f8f5a", acento2: "#e08a5f" },
+        letra: '"Trebuchet MS", "Segoe UI", sans-serif',
+        portada: F + "raiz-verde-portada.webp",
+        ventajas: ["Envío a domicilio", "Maceta incluida", "Te enseñamos a cuidarla"],
+        seccion: "Plantas destacadas",
+        productos: [["Monstera", "$12.000", F + "raiz-verde-monstera.webp"], ["Cactus x3", "$7.500", F + "raiz-verde-cactus.webp"], ["Maceta de barro", "$5.800", F + "raiz-verde-maceta.webp"]],
+        opiniones: [["La monstera llegó perfecta y re bien embalada.", "Paula D."], ["Me asesoraron para mi balcón con poca luz. Genios.", "Tomás B."]],
+        cierre: "Llenemos tu casa de verde.", horario: "Todos los días · 10 a 19 h",
+        captura: "",
+      },
+      {
+        pedido: "Haceme la página de mi ferretería con el catálogo, los precios y un botón para consultar por WhatsApp.",
+        nombre: "El Tornillo", rubro: "Ferretería", titulo: "Todo para tus arreglos, cerca de casa",
+        bajada: "Herramientas, tornillería y pinturas. Pedí y retirá.", boton: "Consultá", boton2: "Ver catálogo",
+        menu: ["Herramientas", "Pinturas", "Contacto"],
+        colores: { fondo: "#fffaeb", tinta: "#1d1d22", acento: "#f5b400", acento2: "#2f63dc" },
+        letra: '"Arial Black", "Segoe UI", sans-serif',
+        portada: F + "el-tornillo-portada.webp",
+        ventajas: ["Pedí y retirá", "Te asesoramos", "Envíos en la zona"],
+        seccion: "Catálogo",
+        productos: [["Martillo", "$8.900", F + "el-tornillo-martillo.webp"], ["Tornillos x100", "$3.200", F + "el-tornillo-tornillos.webp"], ["Látex 4 litros", "$21.000", F + "el-tornillo-pintura.webp"]],
+        opiniones: [["Tienen de todo y te asesoran bien. Un clásico del barrio.", "Raúl F."], ["Pedí por WhatsApp y a la hora lo retiré.", "Gabi S."]],
+        cierre: "¿Qué arreglo tenés en mente?", horario: "Lunes a sábado · 8 a 18 h",
+        captura: "",
       },
     ];
+
+    const icoWhatsapp = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.3-2.4c.9.3 1.8.4 2.7.4 5 0 9-3.6 9-8s-4-8-9-8z"/></svg>'; // globito de chat genérico (no el logo de WhatsApp)
+    const icoCheck = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     const pasos = maquina.querySelectorAll("[data-paso]");
     const capas = {
@@ -177,7 +251,8 @@ const DIRECCION_FORMULARIO = "";
     };
     const textoPedido = maquina.querySelector(".pedido-texto");
     const textoCodigo = maquina.querySelector(".codigo-texto");
-    const mini = maquina.querySelector(".mini");
+    const mini = maquina.querySelector(".sitio"); // la página en el navegador chiquito
+    const cel = maquina.querySelector(".cel");    // la misma página en un celular (sólo si entra)
     let indice = 0;
     let turno = 0; // para cortar una vuelta vieja
 
@@ -188,12 +263,53 @@ const DIRECCION_FORMULARIO = "";
       Object.entries(capas).forEach(([n, c]) => c.toggleAttribute("data-activo", n === fase));
     }
 
+    // Arma la página de ejemplo del paso "Tu página" (en el navegador y en el celular)
     function armarMini(e) {
-      mini.style.setProperty("--acento", e.acento);
-      mini.style.background = e.fondo;
-      mini.querySelector(".mini-logo").textContent = e.nombre;
-      mini.querySelector(".mini-titulo").textContent = e.titulo;
-      mini.querySelector(".mini-boton").textContent = e.boton;
+      const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+      const c = e.colores;
+      const caja = capas.pagina;
+      ["fondo", "tinta", "acento", "acento2"].forEach((k) => caja.style.setProperty("--" + k, c[k]));
+      caja.style.setProperty("--letra", e.letra);
+      const oscuro = parseInt(c.fondo.slice(1, 3), 16) < 90;
+      caja.toggleAttribute("data-oscuro", oscuro);
+      const img = (src, clase) => '<img class="' + clase + '" src="' + esc(src) + '" alt="" decoding="async">';
+      let web;
+      if (e.captura) {
+        web = '<div class="w">' + img(e.captura, "w-captura") + "</div>";
+      } else {
+        web = '<div class="w">' +
+          '<header class="w-hero">' + img(e.portada, "w-hero-foto") +
+            '<div class="w-nav"><b class="w-logo">' + esc(e.nombre) + "</b>" + e.menu.map((m) => "<span>" + esc(m) + "</span>").join("") +
+              '<span class="w-nav-wa">' + icoWhatsapp + "</span></div>" +
+            '<div class="w-hero-txt"><small>' + esc(e.rubro) + '</small><b class="w-titulo">' + esc(e.titulo) + "</b><p>" + esc(e.bajada) + "</p>" +
+              '<div class="w-botones"><span class="sb sb-wa">' + icoWhatsapp + esc(e.boton) + '</span><span class="sb sb-2">' + esc(e.boton2) + "</span></div></div>" +
+          "</header>" +
+          '<div class="w-ventajas">' + e.ventajas.map((v) => "<span><i>" + icoCheck + "</i>" + esc(v) + "</span>").join("") + "</div>" +
+          '<section class="w-sec"><div class="w-sec-tit"><b>' + esc(e.seccion) + "</b><span>Ver todo →</span></div>" +
+            '<div class="w-prods">' + e.productos.map((p) =>
+              '<div class="wp"><div class="wp-foto">' + img(p[2], "") + '</div><div class="wp-txt"><b>' + esc(p[0]) +
+              '</b><span class="wp-pie"><em>' + esc(p[1]) + '</em><span class="wp-mas">+</span></span></div></div>').join("") + "</div></section>" +
+          '<section class="w-sec"><div class="w-sec-tit"><b>Lo que dicen nuestros clientes</b></div><div class="w-opis">' +
+            e.opiniones.map((o) => '<div class="wo"><span class="wo-est">★★★★★</span><p>“' + esc(o[0]) + '”</p><span class="wo-quien"><i>' +
+              esc(o[1].charAt(0)) + "</i>" + esc(o[1]) + "</span></div>").join("") + "</div></section>" +
+          '<section class="w-cierre"><b>' + esc(e.cierre) + '</b><span class="sb sb-wa">' + icoWhatsapp + esc(e.boton) + "</span></section>" +
+          '<footer class="w-pie"><b>' + esc(e.nombre) + "</b><span>" + esc(e.horario) + "</span></footer>" +
+        "</div>";
+      }
+      mini.innerHTML = '<div class="sitio-barra"><i></i><i></i><i></i><span class="sitio-pestana">' + esc(e.nombre) + "</span></div>" +
+        '<div class="sitio-vista">' + web + "</div>";
+      if (cel) cel.innerHTML = '<div class="cel-pantalla"><div class="sitio-vista">' + web + "</div></div>";
+    }
+
+    // La página baja sola dentro del marco, de arriba hasta el pie
+    function desplazar(ms) {
+      maquina.querySelectorAll(".capa-pagina .sitio-vista").forEach((vista) => {
+        const w = vista.firstElementChild;
+        if (!w || !vista.offsetParent) return; // el celular escondido no se mueve
+        const distancia = Math.max(0, w.scrollHeight - vista.clientHeight);
+        w.style.transitionDuration = ms + "ms";
+        w.style.transform = "translateY(" + -distancia + "px)";
+      });
     }
 
     function lineasDeCodigo(e) {
@@ -207,7 +323,7 @@ const DIRECCION_FORMULARIO = "";
         '  <span class="k">' + esc("<a") + '</span> <span class="a">href</span>=<span class="s">"https://wa.me/..."</span><span class="k">&gt;</span>' + esc(e.boton) + '<span class="k">' + esc("</a>") + "</span>",
         '<span class="k">' + esc("</section>") + "</span>",
         '<span class="k">' + esc("<style>") + "</span>",
-        '  .portada { <span class="a">background</span>: <span class="s">' + e.acento + "</span>; }",
+        '  .portada { <span class="a">background</span>: <span class="s">' + e.colores.acento + "</span>; }",
         '<span class="k">' + esc("</style>") + "</span>",
       ];
     }
@@ -216,13 +332,13 @@ const DIRECCION_FORMULARIO = "";
       while (miTurno === turno) {
         const e = ejemplos[indice];
         // 1. el pedido se escribe
-        mini.removeAttribute("data-armada");
+        capas.pagina.removeAttribute("data-armada");
         textoPedido.textContent = "";
         mostrar("pedido");
         await esperar(600); // que termine de irse la página anterior antes de cambiarla
         if (miTurno !== turno) return;
         textoCodigo.innerHTML = "";
-        armarMini(e);
+        armarMini(e); // se arma ahora (escondida) así las fotos cargan mientras se escribe
         for (let i = 1; i <= e.pedido.length; i++) {
           if (miTurno !== turno) return;
           textoPedido.textContent = e.pedido.slice(0, i);
@@ -239,12 +355,15 @@ const DIRECCION_FORMULARIO = "";
           await esperar(170);
         }
         await esperar(700);
-        // 3. aparece la página
+        // 3. aparece la página y baja sola hasta el pie
         if (miTurno !== turno) return;
         mostrar("pagina");
         await esperar(80);
-        mini.setAttribute("data-armada", "");
-        await esperar(3600);
+        capas.pagina.setAttribute("data-armada", "");
+        await esperar(1700);
+        if (miTurno !== turno) return;
+        desplazar(5200);
+        await esperar(5200 + 1400);
         indice = (indice + 1) % ejemplos.length;
       }
     }
@@ -252,7 +371,7 @@ const DIRECCION_FORMULARIO = "";
     function quieta() {
       turno++;
       armarMini(ejemplos[0]);
-      mini.setAttribute("data-armada", "");
+      capas.pagina.setAttribute("data-armada", "");
       mostrar("pagina");
     }
 
@@ -276,6 +395,86 @@ const DIRECCION_FORMULARIO = "";
       }).observe(maquina);
     }
   }
+
+  /* ================= Barra: fondo esmerilado al bajar ================= */
+  const barra = document.querySelector(".barra");
+  if (barra) {
+    const fijar = () => barra.toggleAttribute("data-fija", window.scrollY > 40);
+    fijar();
+    window.addEventListener("scroll", fijar, { passive: true });
+  }
+
+  /* ================= Aparecer suave al llegar a cada bloque ================= */
+  const aparecen = document.querySelectorAll("[data-aparece]");
+  if (!("IntersectionObserver" in window) || sinMovimiento.matches) {
+    aparecen.forEach((el) => el.classList.add("visto"));
+  } else {
+    // los hermanos aparecen de a uno, con un poquito de demora entre sí
+    aparecen.forEach((el) => {
+      const hermanos = Array.from(el.parentElement.children).filter((h) => h.hasAttribute("data-aparece"));
+      const i = hermanos.indexOf(el);
+      if (i > 0) el.style.setProperty("--d", Math.min(i, 5) * 0.08 + "s");
+    });
+    const vigia = new IntersectionObserver((es) => {
+      es.forEach((x) => {
+        if (x.isIntersecting) { x.target.classList.add("visto"); vigia.unobserve(x.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    aparecen.forEach((el) => vigia.observe(el));
+  }
+
+  /* ================= Carrusel de clases: dedo, flechas, puntitos y teclado ================= */
+  document.querySelectorAll(".carrusel").forEach((carrusel) => {
+    const seccion = carrusel.closest("section");
+    const pista = carrusel.querySelector(".carrusel-pista");
+    const items = Array.from(pista.children);
+    const flechas = seccion.querySelector(".carrusel-flechas");
+    const puntos = carrusel.querySelector(".carrusel-puntos");
+    if (items.length < 2) return;
+    const [antes, despues] = flechas.querySelectorAll(".flecha");
+    flechas.hidden = false;
+    puntos.hidden = false;
+
+    const como = () => (sinMovimiento.matches ? "auto" : "smooth");
+    const paso = () => items[1].offsetLeft - items[0].offsetLeft;
+    const maximo = () => pista.scrollWidth - pista.clientWidth;
+    const irA = (i) => pista.scrollTo({ left: Math.min(items[i].offsetLeft - items[0].offsetLeft, maximo()), behavior: como() });
+    const actual = () => (pista.scrollLeft >= maximo() - 4 ? items.length - 1 : Math.round(pista.scrollLeft / paso()));
+
+    const botones = items.map((item, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "punto";
+      const titulo = item.querySelector("h3").textContent;
+      b.setAttribute("aria-label", (item.style.getPropertyValue("--n") ? "Ir a la clase " + (i + 1) + ": " : "Ir a ") + titulo);
+      b.addEventListener("click", () => irA(i));
+      puntos.appendChild(b);
+      return b;
+    });
+
+    function actualizar() {
+      const a = actual();
+      botones.forEach((b, i) => b.setAttribute("aria-current", i === a ? "true" : "false"));
+      antes.disabled = pista.scrollLeft <= 4;
+      despues.disabled = pista.scrollLeft >= maximo() - 4;
+    }
+    let pedido = 0;
+    pista.addEventListener("scroll", () => {
+      if (pedido) return;
+      pedido = requestAnimationFrame(() => { pedido = 0; actualizar(); });
+    }, { passive: true });
+    window.addEventListener("resize", actualizar);
+
+    antes.addEventListener("click", () => pista.scrollBy({ left: -paso(), behavior: como() }));
+    despues.addEventListener("click", () => pista.scrollBy({ left: paso(), behavior: como() }));
+    pista.addEventListener("keydown", (ev) => {
+      const teclas = { ArrowRight: 1, ArrowLeft: -1 };
+      if (ev.key in teclas) { ev.preventDefault(); pista.scrollBy({ left: teclas[ev.key] * paso(), behavior: como() }); }
+      else if (ev.key === "Home") { ev.preventDefault(); irA(0); }
+      else if (ev.key === "End") { ev.preventDefault(); irA(items.length - 1); }
+    });
+    actualizar();
+  });
 
   /* ================= Botón pegado abajo (celular) ================= */
   const pegado = document.querySelector(".pegado");
@@ -340,7 +539,7 @@ const DIRECCION_FORMULARIO = "";
       if (!v) return "";
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Ese mail parece incompleto. Revisalo o dejalo vacío.";
     },
-    curso: () => form.querySelector('input[name="curso"]:checked') ? "" : "Elegí una opción (si no sabés, poné «Los dos»).",
+    curso: () => form.querySelector('input[name="curso"]:checked') ? "" : "Elegí el curso que más te interesa.",
     acepto: () => campos.acepto.checked ? "" : "Para anotarte, marcá esta casilla.",
   };
 

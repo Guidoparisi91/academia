@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Marini × Guido — Academia de Programación | Aprendé a crear software con IA</title>
-  <meta name="description" content="Aprendé a crear tu primera página web con inteligencia artificial, aunque nunca hayas programado. Con Claude y ChatGPT gratis, sin pagar software. Anotate en la lista de espera.">
+  <title>MG × Academy — Academia de Programación | Aprendé a crear software con IA</title>
+  <meta name="description" content="Academia de programación con inteligencia artificial. Empezá por el Web Starter: entendé qué es una IA y cómo pedirle bien, y creá tu primera página web, aunque nunca hayas programado. Con Claude y ChatGPT gratis, sin pagar software.">
   <meta name="theme-color" content="#050816">
   <!-- Borrador publicado para compartir con Brian (05/12/2026): que Google no la indexe todavía.
        Sacar esta línea cuando la página esté lista para el público. -->
@@ -13,7 +13,7 @@
   <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:site_name" content="Marini × Guido — Academia de Programación">
+  <meta property="og:site_name" content="MG × Academy — Academia de Programación">
   <meta property="og:title" content="El futuro no se espera. Se programa.">
   <meta property="og:description" content="Aprendé a crear tu primera página web con IA, desde cero y sin pagar software. Anotate y sé de los primeros.">
   <!-- Dirección completa de la imagen (WhatsApp la necesita así). Si la página se muda, cambiarla. -->
@@ -32,14 +32,42 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <!-- Iconos propios (SVG a mano). Se usan con <svg><use href="#i-nombre"/></svg>. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9v6l5-3z"/></symbol>
+      <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8L12 16.6 7 19.3l1-5.8-4-4 5.4-.9z"/></symbol>
+      <symbol id="i-kit" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+      <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></symbol>
+      <symbol id="i-carpeta" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></symbol>
+      <symbol id="i-paleta" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.6-1-2.6 0-.9.8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></symbol>
+      <symbol id="i-llave" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+      <symbol id="i-celu" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.5 8.5h5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1H12l-2 1.5V13h-.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/></symbol>
+      <symbol id="i-mundo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M14.5 20.5h.01M18 18h2.5v2.5"/></symbol>
+      <symbol id="i-maletin" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M11 12.5v2h2v-2"/></symbol>
+      <symbol id="i-ia" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 15l1.5-6h2l1.5 6M10.2 12.6h3.6M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+      <symbol id="i-pedido" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7 9.5h10M7 12.5h6"/></symbol>
+      <symbol id="i-dos" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+      <symbol id="i-negocio" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v1.5a2.5 2.5 0 0 0 4.5 1.5 2.5 2.5 0 0 0 4.5 0 2.5 2.5 0 0 0 4.5 0A2.5 2.5 0 0 0 21 10.5V9zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
+      <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M6 6.3h.01M8.5 6.3h.01M7 12h6M7 15h4M15.5 12h2v4h-2z"/></symbol>
+    </defs>
+  </svg>
   <a class="saltar" href="#principal">Saltar al contenido</a>
 
   <header class="barra">
     <!-- [COMPLETAR] Cuando haya logo, va acá en lugar del texto. -->
-    <a class="marca" href="#" aria-label="Marini × Guido, inicio">
-      <span class="marca-nombre">Marini <span class="marca-x">×</span> Guido</span>
+    <a class="marca" href="#" aria-label="MG × Academy, inicio">
+      <span class="marca-nombre">MG <span class="marca-x">×</span> Academy</span>
       <span class="marca-bajada">Academia de Programación</span>
     </a>
+    <nav class="barra-menu" aria-label="Secciones">
+      <a href="#cursos">Cursos</a>
+      <a href="#web-starter">Web Starter</a>
+      <a href="#clases">Clases</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
     <a class="boton boton-chico" href="#anotate">Anotarme</a>
   </header>
 
@@ -53,13 +81,13 @@
         <p class="aviso"><span class="punto-vivo" aria-hidden="true"></span> Lista de espera abierta</p>
         <h1 id="titulo-entrada" class="titulo-grande">
           <span class="linea">El futuro</span>
-          <span class="linea">no se espera.</span>
-          <span class="linea linea-fuego">Se programa.</span>
+          <span class="linea">no se espera</span>
+          <span class="linea linea-fuego">Se programa</span>
         </h1>
-        <p class="entrada-bajada">Aprendé a crear software con inteligencia artificial, aunque nunca hayas programado. Arrancamos por tu primera página web, con herramientas 100% gratuitas.</p>
+        <p class="entrada-bajada">Aprendé a crear con inteligencia artificial, aunque nunca hayas programado. Empezamos por el <b>Web Starter</b>: tu primera página web, publicada en internet, con herramientas 100% gratuitas.</p>
         <div class="entrada-acciones">
           <a class="boton" href="#anotate">Quiero ser de los primeros</a>
-          <a class="boton boton-fantasma" href="#caminos">Ver los cursos</a>
+          <a class="boton boton-fantasma" href="#cursos">Ver los cursos</a>
         </div>
       </div>
 
@@ -78,17 +106,10 @@
               <div class="burbuja"><span class="pedido-texto"></span><span class="cursor"></span></div>
             </div>
             <pre class="capa capa-codigo"><code class="codigo-texto"></code></pre>
-            <div class="capa capa-pagina">
-              <div class="mini" style="--acento:#ff8fb1">
-                <div class="mini-nav"><b class="mini-logo">Dulce Barrio</b><i></i><i></i><i></i></div>
-                <div class="mini-hero">
-                  <b class="mini-titulo">Tortas caseras para tu cumple</b>
-                  <span class="mini-linea"></span><span class="mini-linea corta"></span>
-                  <span class="mini-boton">Pedí por WhatsApp</span>
-                </div>
-                <div class="mini-tarjetas"><i></i><i></i><i></i></div>
-              </div>
-            </div>
+            <!-- "Tu página": la arma app.js con los ejemplos de LA MÁQUINA (negocios inventados, con fotos de
+                 imagenes/ejemplos/). En pantallas anchas se ve también en un celular. Para mostrar una captura
+                 real en lugar de la página armada, ver "captura" en app.js. -->
+            <div class="capa capa-pagina"><div class="sitio"></div><div class="cel"></div></div>
           </div>
         </div>
         <figcaption class="maquina-epigrafe">Vos decís qué querés. La IA escribe el código. Nosotros te enseñamos a dirigirla.</figcaption>
@@ -105,117 +126,191 @@
     <!-- ============ QUÉ HACEMOS ============ -->
     <section class="seccion" id="que-hacemos" aria-labelledby="titulo-que">
       <div class="contenedor">
-        <h2 id="titulo-que" class="titulo-seccion">No te enseñamos a escribir código.<br>Te enseñamos a dirigir a la IA para que lo escriba.</h2>
-        <div class="que-grilla">
-          <p class="que-intro">Hoy una inteligencia artificial puede escribir el código de una página, una app o un sistema. Lo que hace falta es saber pedirle, entender lo que te devuelve y llevarlo hasta el final. Eso enseñamos, en criollo, para gente que nunca programó.</p>
+        <p class="rotulo" data-aparece>Qué hacemos</p>
+        <h2 id="titulo-que" class="titulo-seccion" data-aparece>La IA escribe el código.<br><span class="t-fuego">Vos aprendés a dirigirla.</span></h2>
+        <div class="que-grilla" data-aparece>
+          <p class="que-intro">Hoy la inteligencia artificial escribe el código de páginas, apps y sistemas completos. La diferencia la hace quien sabe pedirle, entiende lo que le devuelve y lo lleva hasta el final. Eso es lo que enseñamos, aunque nunca hayas programado.</p>
           <ol class="que-pasos">
             <li><span><b>Pedís</b> lo que querés, con tus palabras.</span></li>
             <li><span><b>Mirás</b> lo que armó la IA y le pedís cambios.</span></li>
             <li><span><b>Lo publicás</b> y tenés un link para compartir.</span></li>
           </ol>
         </div>
-        <p class="que-casa">Una página web es como una casa: el <b class="t-azul">HTML</b> son las paredes, el <b class="t-azul">CSS</b> es la pintura y los muebles, y el <b class="t-naranja">JavaScript</b> es la electricidad. Te explicamos lo justo para que entiendas qué pasa y sepas pedir mejor.</p>
+        <p class="que-casa" data-aparece>Pensalo así: <b class="t-azul">vos dirigís</b> y la <b class="t-naranja">IA es tu equipo de programación</b>. Vos decidís qué querés, cómo se ve y qué cambiar; ella escribe el código. Te explicamos lo justo para que entiendas qué pasa y sepas pedirle mejor.</p>
       </div>
     </section>
 
-    <!-- ============ LOS DOS CAMINOS ============ -->
-    <section class="seccion caminos" id="caminos" aria-labelledby="titulo-caminos">
+    <!-- ============ LOS CURSOS: el camino 01 → 02 → 03+ ============ -->
+    <section class="seccion cursos" id="cursos" aria-labelledby="titulo-cursos">
       <div class="contenedor">
-        <h2 id="titulo-caminos" class="titulo-seccion">Dos caminos. Un mismo objetivo:<br>que pases de usar tecnología a crearla.</h2>
+        <p class="rotulo" data-aparece>Los cursos</p>
+        <h2 id="titulo-cursos" class="titulo-seccion" data-aparece>Un camino, curso por curso.</h2>
+        <p class="seccion-bajada" data-aparece>Arrancás desde cero con el Web Starter, que es el que está abierto ahora. Después, si querés, seguís subiendo.</p>
 
-        <div class="caminos-grilla">
-          <!-- Web Starter -->
-          <article class="camino camino-azul" aria-labelledby="titulo-ws">
-            <div class="camino-in">
+        <ol class="ruta" aria-label="Los cursos de la academia, en orden">
+          <li class="ruta-paso ruta-ahora" data-aparece>
+            <a href="#web-starter">
+              <span class="ruta-num" aria-hidden="true">01</span>
+              <span class="ruta-estado"><span class="punto-vivo" aria-hidden="true"></span> Abierto ahora</span>
+              <b class="ruta-nombre">Web Starter</b>
+              <span class="ruta-lema">Tu primer paso en la programación</span>
+              <span class="ruta-ir">Ver el curso <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+            </a>
+          </li>
+          <li class="ruta-paso ruta-pronto" data-aparece>
+            <a href="#curso-tienda">
+              <span class="ruta-num" aria-hidden="true">02</span>
+              <span class="ruta-estado">Próximamente</span>
+              <b class="ruta-nombre">Tienda Online</b>
+              <span class="ruta-lema">Tu negocio vendiendo por internet</span>
+              <span class="ruta-ir">Qué trae <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+            </a>
+          </li>
+          <li class="ruta-paso ruta-despues" data-aparece>
+            <a href="#curso-full-stack">
+              <span class="ruta-num" aria-hidden="true">03+</span>
+              <span class="ruta-estado">Próximamente</span>
+              <b class="ruta-nombre">Full Stack AI Developer</b>
+              <span class="ruta-lema">Apps y software completos</span>
+              <span class="ruta-ir">Qué trae <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WEB STARTER (el curso abierto ahora) ============ -->
+    <section class="seccion seccion-pegada" id="web-starter" aria-labelledby="titulo-ws-seccion">
+      <div class="contenedor">
+        <p class="rotulo" data-aparece>Curso 01 · Abierto ahora</p>
+        <h2 id="titulo-ws-seccion" class="titulo-seccion" data-aparece>Empezá por acá:<br>tu primera página web.</h2>
+
+        <article class="camino camino-azul camino-destacado" aria-labelledby="titulo-ws" data-aparece>
+          <div class="camino-in">
+            <div class="destacado-info">
               <p class="camino-estado"><span class="punto-vivo" aria-hidden="true"></span> Lista de espera abierta</p>
-              <p class="camino-modulo">Módulo inicial</p>
+              <p class="camino-modulo">Curso 01</p>
               <h3 id="titulo-ws" class="camino-nombre">Web Starter</h3>
               <p class="camino-lema">Tu primer paso en la programación</p>
               <p class="camino-precio">$60.000 <small>ARS</small></p>
               <p class="camino-para">Ideal para quienes no tienen experiencia</p>
-              <ul class="camino-lista">
-                <li>Crear con inteligencia artificial</li>
-                <li>Usar herramientas 100% gratuitas</li>
-                <li>Desarrollar tu primera página web</li>
-                <li>Publicarla en internet</li>
-                <li>Aprender desde cero, sin pagar software</li>
+              <ul class="datos" aria-label="Qué incluye">
+                <li><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg>6 clases de 20 minutos</li>
+                <li><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>2 clases bonus</li>
+                <li><svg class="icono" aria-hidden="true"><use href="#i-kit"/></svg>Kit con nuestro armador de prompts</li>
               </ul>
-              <p class="camino-incluye">6 clases de unos 20 minutos, 2 clases bonus y un kit descargable.</p>
+              <p class="camino-incluye visualmente-oculto">6 clases de 20 minutos, 2 clases bonus y un kit descargable con nuestro armador de prompts.</p>
               <a class="boton" href="#anotate" data-curso="Web Starter">Anotarme al Web Starter</a>
             </div>
-          </article>
-
-          <!-- Full Stack AI Developer -->
-          <article class="camino camino-naranja" aria-labelledby="titulo-fs">
-            <div class="camino-in">
-              <p class="camino-estado camino-estado-pronto">Próximamente</p>
-              <p class="camino-modulo">Módulo avanzado</p>
-              <h3 id="titulo-fs" class="camino-nombre">Full Stack <span>AI Developer</span></h3>
-              <p class="camino-lema">Desarrollá software completo y más</p>
-              <p class="camino-precio">$100.000 <small>ARS</small></p>
-              <p class="camino-para">Para quienes quieren ir más lejos</p>
+            <div class="destacado-logros">
+              <p class="destacado-titulo">Al terminar vas a poder</p>
               <ul class="camino-lista">
-                <li>Crear aplicaciones y software completos</li>
-                <li>Apps para Android e iOS</li>
-                <li>Publicar en App Store y Play Store</li>
-                <li>Desarrollar videojuegos</li>
-                <li>Trabajar con bases de datos y APIs</li>
-                <li>Implementar IA en tus proyectos</li>
-                <li>Crear sistemas con usuarios y paneles</li>
-                <li>Automatizaciones</li>
+                <li>Entender qué es una IA, qué no es y cómo pedirle bien</li>
+                <li>Crear tu página web con Claude y ChatGPT, desde cero</li>
+                <li>Que tenga tus textos, tus colores y tus fotos</li>
+                <li>Que se vea bien en el celular y tenga botón de WhatsApp</li>
+                <li>Publicarla en internet y actualizarla cuando quieras</li>
+                <li>Hacerlo todo con herramientas 100% gratuitas, sin pagar software</li>
               </ul>
-              <p class="camino-incluye">Todavía lo estamos armando. Anotate y te avisamos cuando abra.</p>
-              <a class="boton boton-naranja" href="#anotate" data-curso="Full Stack AI Developer">Avisarme cuando abra</a>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ============ EL RECORRIDO DEL WEB STARTER ============ -->
+    <!-- ============ NO ES SÓLO LA PÁGINA: ideas generales de IA (Guido, 07/12) ============ -->
+    <section class="seccion seccion-pegada ia" id="ia" aria-labelledby="titulo-ia">
+      <div class="contenedor">
+        <p class="rotulo" data-aparece>No es sólo la página</p>
+        <h2 id="titulo-ia" class="titulo-seccion" data-aparece>Aprendés a usar la IA.<br><span class="t-fuego">Y también a hacer tu web.</span></h2>
+        <p class="seccion-bajada" data-aparece>En el Web Starter te llevás las ideas generales de inteligencia artificial que vas a usar en todo. La página web es el proyecto donde practicás todo eso.</p>
+
+        <ul class="ideas">
+          <li class="idea" data-aparece>
+            <svg class="idea-icono" aria-hidden="true"><use href="#i-ia"/></svg>
+            <h3>Qué es y qué no es una IA</h3>
+            <p>Lo que sabe hacer, lo que no, y por qué conviene revisar lo que te devuelve.</p>
+          </li>
+          <li class="idea" data-aparece>
+            <svg class="idea-icono" aria-hidden="true"><use href="#i-pedido"/></svg>
+            <h3>Cómo pedirle bien</h3>
+            <p>Cómo escribir un pedido claro para que te entienda, y cómo corregirla cuando no.</p>
+          </li>
+          <li class="idea" data-aparece>
+            <svg class="idea-icono" aria-hidden="true"><use href="#i-dos"/></svg>
+            <h3>Claude y ChatGPT, cara a cara</h3>
+            <p>Qué cambia entre una y otra, y cómo usar las dos en sus planes gratuitos.</p>
+          </li>
+          <li class="idea" data-aparece>
+            <svg class="idea-icono" aria-hidden="true"><use href="#i-negocio"/></svg>
+            <h3>La IA en tu día a día y en tu negocio</h3>
+            <p>Ideas para usarla más allá de la web: en tu trabajo, en tu emprendimiento y en lo cotidiano.</p>
+          </li>
+          <li class="idea idea-web" data-aparece>
+            <svg class="idea-icono" aria-hidden="true"><use href="#i-web"/></svg>
+            <h3>Y tu página web, publicada</h3>
+            <p>El proyecto donde practicás todo: la creás, la hacés tuya y la publicás en internet.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ EL RECORRIDO DEL WEB STARTER (slider) ============ -->
     <section class="seccion recorrido" id="clases" aria-labelledby="titulo-recorrido">
       <div class="contenedor">
-        <h2 id="titulo-recorrido" class="titulo-seccion">El recorrido del Web Starter</h2>
-        <p class="seccion-bajada">Cada clase termina con tu página un paso más adelante. En la última, la tenés publicada en internet, con un link para mandar por WhatsApp.</p>
+        <div class="recorrido-cabeza">
+          <div>
+            <p class="rotulo" data-aparece>Web Starter</p>
+            <h2 id="titulo-recorrido" class="titulo-seccion" data-aparece>Clase por clase</h2>
+            <p class="seccion-bajada" data-aparece>Cada clase termina con tu página un paso más adelante. En la última, la tenés publicada en internet, con un link para mandar por WhatsApp.</p>
+          </div>
+          <div class="carrusel-flechas" hidden>
+            <button class="flecha" type="button" data-ir="-1" aria-label="Clase anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            <button class="flecha flecha-sig" type="button" data-ir="1" aria-label="Clase siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+          </div>
+        </div>
+      </div>
 
-        <ol class="niveles">
+      <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Las clases del Web Starter">
+        <ol class="niveles carrusel-pista" tabindex="0">
           <li class="nivel" style="--n:1">
-            <span class="nivel-num" aria-hidden="true">1</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">1</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-chispa"/></svg></div>
             <div><h3>Tu primera página en 20 minutos</h3><p>Le pedís a la IA la página de tu emprendimiento y la ves aparecer.</p></div>
           </li>
           <li class="nivel" style="--n:2">
-            <span class="nivel-num" aria-hidden="true">2</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">2</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-carpeta"/></svg></div>
             <div><h3>De la IA a tu compu</h3><p>La guardás en tu carpeta y se abre con doble clic.</p></div>
           </li>
           <li class="nivel" style="--n:3">
-            <span class="nivel-num" aria-hidden="true">3</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">3</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-paleta"/></svg></div>
             <div><h3>Que sea tuya: textos, colores e imágenes</h3><p>Le ponés tus textos, tus colores y tus fotos.</p></div>
           </li>
           <li class="nivel" style="--n:4">
-            <span class="nivel-num" aria-hidden="true">4</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">4</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-llave"/></svg></div>
             <div><h3>Cuando algo sale mal (y cuando se acaban los mensajes)</h3><p>Arreglás un error y seguís con la otra IA sin perder nada.</p></div>
           </li>
           <li class="nivel" style="--n:5">
-            <span class="nivel-num" aria-hidden="true">5</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">5</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-celu"/></svg></div>
             <div><h3>Lista para el celular y para que te escriban</h3><p>Se ve bien en el celular y tiene botón de WhatsApp.</p></div>
           </li>
           <li class="nivel" style="--n:6">
-            <span class="nivel-num" aria-hidden="true">6</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">6</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-mundo"/></svg></div>
             <div><h3>Publicala en internet</h3><p>Tu página online, con su link, y sabés actualizarla.</p></div>
           </li>
           <li class="nivel nivel-bonus">
-            <span class="nivel-num" aria-hidden="true">+</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">+</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-qr"/></svg></div>
             <div><h3>Bonus: Que te encuentren</h3><p>El QR para el local, el link en Instagram y en tu estado de WhatsApp.</p></div>
           </li>
           <li class="nivel nivel-bonus">
-            <span class="nivel-num" aria-hidden="true">+</span>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">+</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-maletin"/></svg></div>
             <div><h3>Bonus: Tu primer trabajo, la página de otro</h3><p>Cómo hacerle la página a un comercio del barrio o a un conocido.</p></div>
           </li>
           <li class="nivel nivel-bonus">
-            <span class="nivel-num" aria-hidden="true">+</span>
-            <div><h3>Kit descargable</h3><p>La ficha de tu proyecto, los prompts de cada clase, la lista de control antes de publicar y qué hacer si algo sale mal.</p></div>
+            <div class="nivel-arriba"><span class="nivel-num" aria-hidden="true">+</span><svg class="nivel-icono" aria-hidden="true"><use href="#i-kit"/></svg></div>
+            <div><h3>Kit descargable</h3><p>Nuestro armador de prompts, que te arma el pedido para la IA con tus datos y tus fotos. Además, la ficha de tu proyecto, los prompts de cada clase, la lista de control antes de publicar y qué hacer si algo sale mal.</p></div>
           </li>
         </ol>
+        <div class="carrusel-puntos" hidden></div>
       </div>
     </section>
 
@@ -223,12 +318,12 @@
     <section class="seccion cero" id="cero-pesos" aria-labelledby="titulo-cero">
       <div class="contenedor cero-grilla">
         <div class="cero-texto">
-          <h2 id="titulo-cero" class="titulo-seccion">Cero pesos en herramientas</h2>
+          <p class="rotulo" data-aparece>Gratis de verdad</p>
+          <h2 id="titulo-cero" class="titulo-seccion" data-aparece>Cero pesos en herramientas</h2>
           <p>En el Web Starter hacés todo con <b>Claude</b> y <b>ChatGPT</b> en sus planes gratuitos. Sin suscripciones, sin hosting pago, sin software pago y sin tarjeta de crédito.</p>
-          <p>Los planes gratis tienen un límite de mensajes. Por eso aprendés a usar las dos: si a una se le acaban, seguís con la otra. Es parte del método.</p>
         </div>
 
-        <div class="ticket" role="table" aria-label="Lo que gastás en herramientas">
+        <div class="ticket" data-aparece role="table" aria-label="Lo que gastás en herramientas">
           <div class="ticket-cabeza" role="row"><span role="columnheader">Herramienta</span><span role="columnheader">Costo</span></div>
           <div class="ticket-fila" role="row"><span role="cell">Claude, plan gratuito</span><span role="cell">$0</span></div>
           <div class="ticket-fila" role="row"><span role="cell">ChatGPT, plan gratuito</span><span role="cell">$0</span></div>
@@ -243,13 +338,14 @@
     <!-- ============ VIDEO ============ -->
     <section class="seccion" id="video" aria-labelledby="titulo-video">
       <div class="contenedor">
-        <h2 id="titulo-video" class="titulo-seccion">Mirá de qué se trata</h2>
+        <p class="rotulo" data-aparece>En video</p>
+        <h2 id="titulo-video" class="titulo-seccion" data-aparece>Mirá de qué se trata</h2>
         <!-- [COMPLETAR] Video de presentación.
              Para un video de YouTube: borrá el <div class="video-pronto"> de abajo y pegá en su lugar
              <iframe src="https://www.youtube-nocookie.com/embed/CODIGO_DEL_VIDEO" title="Presentación de la academia"
                      allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
              Para un archivo: <video src="video/presentacion.mp4" controls preload="none" poster="imagenes/portada-video.jpg"></video> -->
-        <div class="video-marco">
+        <div class="video-marco" data-aparece>
           <div class="video-pronto">
             <span class="video-play" aria-hidden="true"></span>
             <p class="video-pronto-titulo">El video de presentación está en camino</p>
@@ -259,11 +355,60 @@
       </div>
     </section>
 
+    <!-- ============ PRÓXIMOS CURSOS ============ -->
+    <section class="seccion proximos" id="proximos" aria-labelledby="titulo-proximos">
+      <div class="contenedor">
+        <p class="rotulo" data-aparece>Los cursos que vienen</p>
+        <h2 id="titulo-proximos" class="titulo-seccion" data-aparece>Esto recién empieza.</h2>
+        <p class="seccion-bajada" data-aparece>El Web Starter es el primer paso. Estos son los cursos que vienen después. Anotate y te avisamos cuando abran.</p>
+
+        <div class="proximos-grilla">
+          <article class="camino camino-naranja camino-futuro" id="curso-tienda" aria-labelledby="titulo-tienda" data-aparece>
+            <div class="camino-in">
+              <span class="camino-marca" aria-hidden="true">02</span>
+              <p class="camino-estado camino-estado-pronto">Próximamente</p>
+              <p class="camino-modulo">Curso 02</p>
+              <h3 id="titulo-tienda" class="camino-nombre camino-nombre-chico">Tienda Online</h3>
+              <p class="camino-lema">Tu negocio vendiendo por internet</p>
+              <ul class="camino-lista">
+                <li>Tu tienda virtual con tus productos</li>
+                <li>Cobros con Mercado Pago: links de pago, QR y botón en la tienda</li>
+                <li>WhatsApp automatizado para atender y avisar pedidos</li>
+                <li>Tus redes y Google Maps conectados</li>
+                <li>Stock y pedidos ordenados en una planilla de Google</li>
+              </ul>
+              <a class="boton boton-naranja" href="#anotate" data-curso="Tienda Online">Avisarme cuando abra</a>
+            </div>
+          </article>
+
+          <article class="camino camino-gris camino-futuro" id="curso-full-stack" aria-labelledby="titulo-fs" data-aparece>
+            <div class="camino-in">
+              <span class="camino-marca" aria-hidden="true">03+</span>
+              <p class="camino-estado camino-estado-despues">Más adelante</p>
+              <p class="camino-modulo">Cursos avanzados</p>
+              <h3 id="titulo-fs" class="camino-nombre camino-nombre-chico">Full Stack <span>AI Developer</span></h3>
+              <p class="camino-lema">Apps y software completos</p>
+              <ul class="camino-lista">
+                <li>Apps para Android e iOS, publicadas en las tiendas</li>
+                <li>Sistemas con usuarios y paneles</li>
+                <li>Bases de datos y APIs</li>
+                <li>Inteligencia artificial y automatizaciones en tus proyectos</li>
+              </ul>
+              <a class="boton boton-fantasma" href="#anotate" data-curso="Full Stack AI Developer">Avisarme cuando abra</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ QUIÉNES SOMOS ============ -->
     <section class="seccion" id="quienes" aria-labelledby="titulo-quienes">
-      <div class="contenedor">
-        <h2 id="titulo-quienes" class="titulo-seccion">Quiénes somos</h2>
-        <div class="equipo">
+      <div class="contenedor quienes-grilla">
+        <div>
+          <p class="rotulo" data-aparece>El equipo</p>
+          <h2 id="titulo-quienes" class="titulo-seccion" data-aparece>Quiénes somos</h2>
+        </div>
+        <div class="equipo" data-aparece>
           <article class="persona persona-azul">
             <!-- [COMPLETAR] Foto de Marini: reemplazar el <div class="foto-vacia"> por
                  <img src="imagenes/marini.jpg" alt="Marini" width="480" height="600" loading="lazy"> -->
@@ -285,19 +430,28 @@
     <!-- ============ PREGUNTAS ============ -->
     <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
       <div class="contenedor contenedor-angosto">
-        <h2 id="titulo-preguntas" class="titulo-seccion">Preguntas frecuentes</h2>
-        <div class="preguntas">
+        <p class="rotulo" data-aparece>Preguntas</p>
+        <h2 id="titulo-preguntas" class="titulo-seccion" data-aparece>Preguntas frecuentes</h2>
+        <div class="preguntas" data-aparece>
           <details>
             <summary>¿Necesito saber programar?</summary>
             <p>No. El Web Starter está pensado para quien nunca programó. No necesitás saber programar: sólo ganas de aprender.</p>
+          </details>
+          <details>
+            <summary>¿Sólo aprendo a hacer una página?</summary>
+            <p>No. También aprendés ideas generales de inteligencia artificial: qué es y qué no es una IA, cómo pedirle bien, qué cambia entre Claude y ChatGPT y cómo usarla en tu día a día y en tu negocio. La página web es el proyecto donde practicás todo eso.</p>
           </details>
           <details>
             <summary>¿Tengo que pagar algo además del curso?</summary>
             <p>No. Usamos Claude y ChatGPT en sus planes gratuitos, y la página se publica gratis. Sin suscripciones, sin software pago y sin tarjeta de crédito.</p>
           </details>
           <details>
+            <summary>¿Cuánto cuesta?</summary>
+            <p>El Web Starter cuesta $60.000 ARS. Los primeros de la lista de espera van a tener precio de lanzamiento.</p>
+          </details>
+          <details>
             <summary>¿Cuánto dura?</summary>
-            <p>Son 6 clases grabadas de unos 20 minutos cada una (unas 2 horas en total), más 2 clases bonus y un kit descargable. Las mirás cuando quieras, a tu ritmo.</p>
+            <p>Son 6 clases grabadas de 20 minutos cada una (unas 2 horas en total), más 2 clases bonus y un kit descargable. Las mirás cuando quieras, a tu ritmo.</p>
           </details>
           <details>
             <summary>¿Lo puedo ver desde el celular?</summary>
@@ -311,6 +465,10 @@
             <summary>¿Cuándo empieza?</summary>
             <p>Todavía no tiene fecha. Anotate en la lista de espera y te avisamos por WhatsApp apenas esté listo.</p>
           </details>
+          <details>
+            <summary>¿Qué viene después del Web Starter?</summary>
+            <p>El próximo curso es Tienda Online: tu tienda virtual con cobros por Mercado Pago, WhatsApp automatizado y tus pedidos ordenados en una planilla. Más adelante vienen los cursos avanzados de apps y software. Si te interesan, marcalos en el formulario y te avisamos.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -319,7 +477,7 @@
     <section class="seccion anotate" id="anotate" aria-labelledby="titulo-anotate">
       <div class="contenedor anotate-grilla">
         <div class="anotate-texto">
-          <h2 id="titulo-anotate" class="titulo-seccion">Anotate y sé de los primeros</h2>
+          <h2 id="titulo-anotate" class="titulo-seccion" data-aparece>Anotate y sé de los primeros</h2>
           <!-- [COMPLETAR] Confirmar el beneficio para los primeros de la lista (Guido). -->
           <p>Todavía no estamos vendiendo: estamos armando la lista de espera. Los primeros de la lista van a poder ver la clase 1 gratis apenas esté lista y van a tener precio de lanzamiento.</p>
           <p class="anotate-chico">Te escribimos por WhatsApp sólo para avisarte del lanzamiento.</p>
@@ -347,16 +505,16 @@
             </div>
 
             <fieldset class="campo opciones" aria-describedby="e-curso">
-              <legend>¿Qué curso te interesa?</legend>
+              <legend>¿Qué curso te interesa más?</legend>
               <label class="opcion opcion-azul"><input type="radio" name="curso" value="Web Starter" required><span>Web Starter</span></label>
-              <label class="opcion opcion-naranja"><input type="radio" name="curso" value="Full Stack AI Developer"><span>Full Stack</span></label>
-              <label class="opcion opcion-mixta"><input type="radio" name="curso" value="Los dos"><span>Los dos</span></label>
+              <label class="opcion opcion-naranja"><input type="radio" name="curso" value="Tienda Online"><span>Tienda Online</span></label>
+              <label class="opcion opcion-mixta"><input type="radio" name="curso" value="Full Stack AI Developer"><span>Full Stack</span></label>
               <p class="error" id="e-curso" aria-live="polite"></p>
             </fieldset>
 
             <div class="campo">
               <label for="f-crear">¿Qué te gustaría crear? <span class="opcional">(opcional)</span></label>
-              <textarea id="f-crear" name="crear" rows="3" maxlength="500" placeholder="La página de mi emprendimiento, una app, un juego…"></textarea>
+              <textarea id="f-crear" name="crear" rows="3" maxlength="500" placeholder="La página de mi emprendimiento, una tienda online, una app…"></textarea>
             </div>
 
             <!-- Trampa para robots: las personas no la ven ni la completan -->
@@ -393,8 +551,9 @@
   <footer class="pie">
     <div class="contenedor pie-grilla">
       <div>
-        <p class="pie-marca">Marini <span class="marca-x">×</span> Guido</p>
+        <p class="pie-marca">MG <span class="marca-x">×</span> Academy</p>
         <p class="pie-bajada">Academia de Programación</p>
+        <p class="pie-por">Por Marini <span class="marca-x">×</span> Guido</p>
       </div>
       <nav class="pie-redes" aria-label="Redes">
         <!-- [COMPLETAR] Dirección de Instagram, por ejemplo https://instagram.com/usuario -->
