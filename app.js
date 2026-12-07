@@ -536,8 +536,8 @@ const DIRECCION_FORMULARIO = "https://script.google.com/macros/s/AKfycbz5n6uwGFN
     },
     email: () => {
       const v = campos.email.value.trim();
-      if (!v) return "";
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Ese mail parece incompleto. Revisalo o dejalo vacío.";
+      if (!v) return "Dejanos tu mail así te mandamos la confirmación.";
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Ese mail parece incompleto. Revisalo.";
     },
     curso: () => form.querySelector('input[name="curso"]:checked') ? "" : "Elegí el curso que más te interesa.",
     acepto: () => campos.acepto.checked ? "" : "Para anotarte, marcá esta casilla.",

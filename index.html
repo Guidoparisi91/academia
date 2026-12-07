@@ -497,8 +497,8 @@
             </div>
 
             <div class="campo">
-              <label for="f-email">Tu mail <span class="opcional">(opcional)</span></label>
-              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="e-email">
+              <label for="f-email">Tu mail</label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" aria-describedby="e-email">
               <p class="error" id="e-email" aria-live="polite"></p>
             </div>
 
@@ -553,7 +553,8 @@
         <p class="pie-bajada">Academia de Programación</p>
         <p class="pie-por">Por Marini <span class="marca-x">×</span> Guido</p>
       </div>
-      <nav class="pie-redes" aria-label="Redes">
+      <!-- Oculto por ahora (Guido, 07/12): se vuelve a mostrar sacando "hidden" cuando estén los links. -->
+      <nav class="pie-redes" aria-label="Redes" hidden>
         <!-- [COMPLETAR] Dirección de Instagram, por ejemplo https://instagram.com/usuario -->
         <a href="#" data-completar>Instagram</a>
         <!-- [COMPLETAR] WhatsApp: https://wa.me/549XXXXXXXXXX (código de país 54, 9, área y número, sin espacios) -->

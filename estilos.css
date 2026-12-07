@@ -829,6 +829,7 @@ p:last-child { margin-bottom: 0; }
 .pie-bajada { font-size: .8rem; letter-spacing: .28em; color: var(--gris); text-transform: uppercase; }
 .pie-por { margin-top: 10px; font-size: .85rem; color: var(--gris); }
 .pie-redes { display: flex; gap: 10px; flex-wrap: wrap; }
+.pie-redes[hidden] { display: none; }
 .pie-redes a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
   text-decoration: none; font-weight: 700;
