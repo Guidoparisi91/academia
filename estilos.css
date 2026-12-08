@@ -574,6 +574,7 @@ p:last-child { margin-bottom: 0; }
 .destacado-info .boton { margin-top: 4px; }
 .destacado-titulo { font: italic 800 1.25rem/1.15 var(--display); color: var(--tinta); margin-bottom: 18px; }
 .destacado-logros .camino-lista { gap: 14px; font-size: 1.05rem; }
+.destacado-nota { color: #cdd6ec; margin: -8px 0 18px; max-width: 30em; }
 
 /* Próximos cursos */
 .proximos-grilla { display: grid; gap: 22px; }
@@ -1064,6 +1065,19 @@ p:last-child { margin-bottom: 0; }
 .nivel > div:last-child { display: flex; flex-direction: column; flex: 1; }
 .nivel h3 { font: italic 800 1.3rem/1.15 var(--display); margin-bottom: 8px; }
 .nivel p { color: var(--gris); }
+.nivel .nivel-logro { color: var(--tinta); font-weight: 500; margin-bottom: 14px; }
+.nivel-aprendes { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; color: var(--gris); font-size: .95rem; }
+.nivel-aprendes li { position: relative; padding-left: 16px; }
+.nivel-aprendes li::before {
+  content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px;
+  background: var(--c); transform: rotate(45deg);
+}
+.nivel-herr { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.nivel-herr li {
+  font-size: .74rem; font-weight: 700; letter-spacing: .04em; color: var(--c);
+  padding: 3px 9px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
 /* barra de progreso: cuánto de tu página está hecho al terminar esa clase */
 .nivel[style] > div:last-child::after {
   counter-reset: n var(--n);
@@ -1136,7 +1150,7 @@ p:last-child { margin-bottom: 0; }
 
 @media (min-width: 1000px) {
   .ideas { grid-template-columns: repeat(6, 1fr); }
-  .idea { grid-column: span 2; }
+  .idea { grid-column: span 3; }
   .idea-web { grid-column: span 4; display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-content: center; }
   .idea-web .idea-icono { grid-row: span 2; margin: 0; width: 64px; height: 64px; padding: 14px; }
   .idea-web h3 { font-size: 1.6rem; }
