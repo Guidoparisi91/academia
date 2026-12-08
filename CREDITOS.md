@@ -12,6 +12,7 @@
 | Iconos de las clases, de las ideas de IA y de las flechas | SVG hechos a mano para este sitio, al principio de `index.html` | Propio |
 | Tilde de las ventajas de las páginas de ejemplo | SVG hecho a mano para este sitio, en `app.js` | Propio |
 | Globito de chat de los botones de ejemplo | Dibujo propio, genérico (no es el logo de WhatsApp) | Propio |
+| `imagenes/marini.webp` y `imagenes/guido.webp` (Quiénes somos) | Fotos de Brian Marini y de Guido, que las pasaron el 07/12; fondo sacado en la compu con rembg | Propias |
 | Colores y lemas | Flyer de la academia (`marketing/flyer-web-starter-y-full-stack.jpeg`) | Propio |
 
 No se usan logos ni bibliotecas de terceros. Las únicas fotos de terceros son las de abajo. Los ejemplos de la
